@@ -1,0 +1,179 @@
+html {
+  scroll-behavior: smooth;
+}
+body.locked {
+  overflow: hidden;
+}
+.bg-red-page {
+  background: radial-gradient(ellipse at 30% 20%, #b01c1c, #8a0f0f 70%);
+}
+
+/* Memories section */
+.bg-memories {
+  position: relative;
+  background: #8e2a5a;
+}
+
+/* Polaroid photograph */
+.polaroid {
+  position: relative;
+  background: #fff;
+  padding: 10px 10px 35px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3);
+  transform: rotate(var(--r));
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* Photo container */
+.polaroid-inner {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
+/* Actual photograph */
+.polaroid-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Hover effect */
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.08);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+  z-index: 20;
+}
+
+.photo-round {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: 2rem;
+  border: 4px solid #e9b44c;
+}
+.frame {
+  border: 2px solid #fff;
+  border-radius: 1.5rem;
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.12) inset;
+}
+
+.film {
+  display: flex;
+  gap: 0.5rem;
+  background: #111;
+  padding: 1.2rem 0.6rem;
+  width: min(100%, 56rem);
+  background-image:
+    repeating-linear-gradient(90deg, #444 0 10px, transparent 10px 20px),
+    repeating-linear-gradient(90deg, #444 0 10px, transparent 10px 20px);
+  background-size:
+    100% 6px,
+    100% 6px;
+  background-position:
+    0 0.3rem,
+    0 calc(100% - 0.3rem);
+  background-repeat: no-repeat;
+  background-color: #111;
+}
+.film img {
+  width: 50%;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+}
+.paper {
+  background: #fdfdfb
+    repeating-linear-gradient(transparent 0 27px, #e3e3e3 27px 28px);
+  color: #000;
+  padding: 2rem 1.5rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  min-height: 22rem;
+}
+.vinyl {
+  animation: spin 8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.yt-card {
+  position: absolute;
+  left: 35%;
+  top: 12%;
+  width: 55%;
+  background: #111;
+  color: #fff;
+  padding: 0.5rem;
+  border-radius: 0.4rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+.yt-card img {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.yt-card .play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 3rem;
+  height: 2rem;
+  background: #f00;
+  border-radius: 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+}
+.glow {
+  text-shadow: 0 0 14px rgba(120, 180, 255, 0.7);
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s ease;
+}
+.reveal.show {
+  opacity: 1;
+  transform: none;
+}
+#intro {
+  transition:
+    opacity 1s ease,
+    transform 1s ease;
+}
+#intro.out {
+  opacity: 0;
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+#envelope.opening {
+  animation: pop 0.8s ease forwards;
+}
+@keyframes pop {
+  50% {
+    transform: scale(1.12) rotate(-2deg);
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+#seal {
+  animation: pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse {
+  50% {
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+}

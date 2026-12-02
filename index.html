@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Happy 6th Monthsary, My Love!</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Yellowtail&family=Libre+Baskerville:wght@400;700&family=Patrick+Hand&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              script: ['"Great Vibes"', "cursive"],
+              brush: ["Yellowtail", "cursive"],
+              serif: ['"Libre Baskerville"', "serif"],
+              hand: ['"Patrick Hand"', "cursive"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      /* CSS is inline on purpose: guarantees it always loads */
+      html {
+        scroll-behavior: smooth;
+      }
+      body.locked {
+        overflow: hidden;
+      }
+      .bg-red-page {
+        background: radial-gradient(ellipse at 30% 20%, #b01c1c, #8a0f0f 70%);
+      }
+
+      /* intro */
+      .intro-text {
+        color: #fff;
+        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+        position: relative;
+        z-index: 2;
+      }
+      #intro {
+        transition:
+          opacity 1s ease,
+          transform 1s ease;
+      }
+      #intro.out {
+        opacity: 0;
+        transform: translateY(-100%);
+        pointer-events: none;
+      }
+      #envelope {
+        animation: pulse 1.8s ease-in-out infinite;
+      }
+      #envelope.opening {
+        animation: pop 0.8s ease forwards;
+      }
+      @keyframes pulse {
+        50% {
+          transform: scale(1.05);
+        }
+      }
+      @keyframes pop {
+        50% {
+          transform: scale(1.12) rotate(-2deg);
+        }
+        100% {
+          transform: scale(1.4);
+          opacity: 0;
+        }
+      }
+
+      /* hero */
+      .hero-text {
+        color: #8b1a1a;
+        line-height: 1;
+        text-shadow: 0 2px 12px rgba(255, 255, 255, 0.55);
+      }
+
+      /* message */
+      .photo-round {
+        width: 100%;
+        height: 100%;
+        min-height: 22rem;
+        object-fit: cover;
+        border-radius: 2rem;
+        border: 4px solid #e9b44c;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      }
+      .frame {
+        position: relative;
+        border: 2px solid #fff;
+        outline: 2px solid rgba(255, 255, 255, 0.55);
+        outline-offset: 7px;
+        border-radius: 1.6rem;
+        padding: 2.6rem 2rem 2.2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        margin: 0 8px;
+      }
+      .frame .ornament {
+        position: absolute;
+        top: -1.6rem;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #9a1414;
+        padding: 0 0.7rem;
+        width: 5rem;
+      }
+      .frame h3 {
+        letter-spacing: 0.06em;
+        margin-bottom: 1.4rem;
+        text-align: left;
+      }
+      .frame p {
+        line-height: 2.05;
+        letter-spacing: 0.03em;
+        text-align: justify;
+        text-align-last: center;
+      }
+
+      /* polaroids + heart map */
+      .map {
+        position: relative;
+        max-width: 64rem;
+        margin: 0 auto;
+      }
+      .map svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      .map svg path {
+        fill: none;
+        stroke: #fff;
+        stroke-width: 2;
+        stroke-dasharray: 3 9;
+        stroke-linecap: round;
+        vector-effect: non-scaling-stroke;
+        opacity: 0.85;
+      }
+      .map .pin {
+        position: absolute;
+        color: #ff3d5a;
+        font-size: 1.4rem;
+        transform: translate(-50%, -50%);
+        text-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+      }
+      .polaroid {
+        position: relative;
+        z-index: 2;
+        background: #fff;
+        padding: 10px 10px 38px;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+        transform: rotate(var(--r));
+        transition:
+          transform 0.35s,
+          box-shadow 0.35s;
+      }
+      .polaroid:hover {
+        transform: rotate(0) scale(1.08);
+        box-shadow: 0 14px 26px rgba(0, 0, 0, 0.45);
+        z-index: 20;
+      }
+      .polaroid-inner {
+        width: 100%;
+        aspect-ratio: 1/1;
+        overflow: hidden;
+        background: #eee;
+      }
+      .polaroid-inner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      /* film strip (videos) */
+      .film {
+        display: flex;
+        gap: 0.6rem;
+        width: min(100%, 56rem);
+        background: #111;
+        padding: 1.6rem 0.8rem;
+        border-radius: 0.3rem;
+        background-image:
+          repeating-linear-gradient(90deg, #555 0 12px, transparent 12px 24px),
+          repeating-linear-gradient(90deg, #555 0 12px, transparent 12px 24px);
+        background-size:
+          100% 7px,
+          100% 7px;
+        background-position:
+          0 0.4rem,
+          0 calc(100% - 0.4rem);
+        background-repeat: no-repeat;
+      }
+      .film video {
+        width: 50%;
+        aspect-ratio: 16/10;
+        object-fit: cover;
+        background: #000;
+        display: block;
+      }
+
+      /* letter papers: identical size, same paper image */
+      .paper {
+        background: #fdfdfb url("images/paper.png") center/100% 100% no-repeat;
+        color: #000;
+        min-height: 30rem;
+        padding: 2.5rem 2rem;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .paper.left {
+        align-items: center;
+        gap: 1.5rem;
+      }
+
+      /* cameras + plaid collage */
+      .collage {
+        position: relative;
+        width: min(90vw, 30rem);
+        aspect-ratio: 1/1.05;
+      }
+      .collage .plaid {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        transform: rotate(-6deg);
+      }
+      .camera {
+        position: absolute;
+        left: 12%;
+        width: 70%;
+        padding: 0.6rem;
+        border-radius: 1.2rem;
+        background: linear-gradient(145deg, #eef1f4, #a9b1ba);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+      }
+      .camera.top {
+        top: 9%;
+        transform: rotate(-3deg);
+      }
+      .camera.bottom {
+        top: 49%;
+        transform: rotate(2deg);
+      }
+      .camera .shots {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.4rem;
+      }
+      .camera .shots img {
+        width: 100%;
+        aspect-ratio: 3/4;
+        object-fit: cover;
+        border: 4px solid #fff;
+      }
+      .camera .lens {
+        position: absolute;
+        top: 0.5rem;
+        right: 0.7rem;
+        width: 1.5rem;
+        height: 1.5rem;
+        border-radius: 50%;
+        background: radial-gradient(circle, #223 30%, #667 60%, #ccd 100%);
+      }
+      .mini-vinyl {
+        position: absolute;
+        right: 4%;
+        bottom: 6%;
+        width: 20%;
+        animation: spin 6s linear infinite;
+        z-index: 3;
+      }
+
+      /* song */
+      .vinyl {
+        animation: spin 8s linear infinite;
+      }
+      .vinyl.paused,
+      .mini-vinyl.paused {
+        animation-play-state: paused;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .turntable {
+        display: flex;
+        align-items: center;
+      }
+      .song-card {
+        margin-left: -3.5rem;
+        width: min(14rem, 48vw);
+        background: #fff;
+        color: #111;
+        padding: 0.5rem 0.5rem 0.8rem;
+        border-radius: 0.4rem;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55);
+        position: relative;
+        text-align: left;
+        transform: rotate(3deg);
+      }
+      @media (min-width: 768px) {
+        .song-card {
+          width: 20rem;
+          margin-left: -5rem;
+        }
+      }
+      .song-card img {
+        width: 100%;
+        aspect-ratio: 1/1;
+        object-fit: cover;
+        display: block;
+      }
+      .song-card .play {
+        position: absolute;
+        top: calc(50% - 1.5rem);
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 3.2rem;
+        height: 3.2rem;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.6);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* closing hearts */
+      .float-heart {
+        position: absolute;
+        color: rgba(255, 255, 255, 0.85);
+        animation: rise 9s ease-in infinite;
+        pointer-events: none;
+      }
+      @keyframes rise {
+        0% {
+          transform: translateY(0);
+          opacity: 0;
+        }
+        15% {
+          opacity: 0.9;
+        }
+        100% {
+          transform: translateY(-35vh);
+          opacity: 0;
+        }
+      }
+      .glow {
+        text-shadow: 0 0 14px rgba(120, 180, 255, 0.75);
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.9s ease,
+          transform 0.9s ease;
+      }
+      .reveal.show {
+        opacity: 1;
+        transform: none;
+      }
+    </style>
+  </head>
+  <body class="locked bg-red-900 text-white">
+    <!-- 1. ENVELOPE INTRO -->
+    <section
+      id="intro"
+      class="fixed inset-0 z-50 flex items-center justify-center overflow-hidden"
+    >
+      <img
+        src="images/banner_1.jpeg"
+        alt="Couple at the beach"
+        class="absolute inset-0 w-full h-full object-cover"
+      />
+      <div class="absolute inset-0 bg-pink-700/40 mix-blend-multiply"></div>
+      <div class="relative flex flex-col items-center text-center px-4">
+        <h2 class="intro-text font-script text-5xl md:text-7xl mb-6">
+          You got a mail!
+        </h2>
+        <div id="envelope" class="relative inline-block">
+          <button
+            id="seal"
+            type="button"
+            aria-label="Open your letter"
+            class="block cursor-pointer bg-transparent border-0 p-0"
+          >
+            <img
+              src="images/red_envelope.png"
+              alt="Red envelope"
+              class="w-72 md:w-[26rem]"
+            />
+          </button>
+        </div>
+        <p class="intro-text font-serif text-base md:text-lg mt-6">
+          Click the wax to open ♥
+        </p>
+      </div>
+    </section>
+
+    <main>
+      <!-- 2. HERO -->
+      <section
+        class="relative min-h-screen flex items-center justify-center overflow-hidden"
+      >
+        <img
+          src="images/banner_2.jpeg"
+          alt="Couple"
+          class="absolute inset-0 w-full h-full object-cover"
+        />
+        <div class="hero-text relative reveal">
+          <div class="flex items-start gap-1 md:gap-3">
+            <span class="font-brush text-6xl md:text-8xl">Happy</span>
+            <span
+              class="flex items-start font-brush text-3xl md:text-5xl mt-1 md:mt-3"
+              ><img
+                src="images/heart-doodle.png"
+                alt=""
+                class="w-10 md:w-24 ml-1 md:ml-2 -mt-1"
+            /></span>
+          </div>
+          <p class="font-brush text-7xl md:text-[9rem] -mt-1 md:-mt-3">
+            1 Year Aniversary
+          </p>
+          <div
+            class="flex items-center justify-end gap-2 md:gap-4 pr-2 md:pr-10 -mt-1"
+          >
+            <img src="images/heart-swirl.png" alt="" class="w-20 md:w-36" />
+            <span class="font-brush text-3xl md:text-5xl">My Love!</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. MESSAGE -->
+      <section
+        class="bg-red-page relative min-h-screen flex items-center py-20 px-4 overflow-hidden"
+      >
+        <div
+          class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8 items-stretch w-full"
+        >
+          <img
+            src="images/message-left.jpeg"
+            alt="Couple with flowers"
+            class="photo-round reveal"
+          />
+          <div class="frame reveal">
+            <img src="images/heart-doodle.png" alt="" class="ornament" />
+            <h3 class="font-serif font-bold text-sm md:text-base">
+              Happy anniversary my sweet baby pookieeeee🥹🥹✨️✨️💗💗💗
+            </h3>
+            <p class="font-serif font-bold text-xs md:text-sm">
+              It's so wonderful how long time has passed😂. It feels like it was
+              just yesterday we took that our funny 100l picture😂💜. I can't
+              believe we've gotten this far baby🥹✨️, I'm really grateful to God
+              fr🥹✨️🎀. We've shared so many memories together✨️ memories that
+              have formed a huge part of my heart🎀💗✨️. I'm really glad I'm
+              with you baby, you're literally the best boyfriend ever💗🎀✨️
+            </p>
+          </div>
+          <img
+            src="images/message-right.jpeg"
+            alt="Couple with bouquet"
+            class="photo-round reveal"
+          />
+        </div>
+        <img
+          src="images/couple-doodle.png"
+          alt=""
+          class="absolute left-4 bottom-4 w-16 md:w-28"
+        />
+        <img
+          src="images/cat-couple.png"
+          alt=""
+          class="absolute right-4 bottom-4 w-16 md:w-28"
+        />
+      </section>
+
+      <!-- 4. POLAROIDS + HEART ROAD MAP -->
+      <section class="relative py-20 px-4 overflow-hidden" id="memories">
+        <img
+          src="images/banner_3.jpeg"
+          alt=""
+          class="absolute inset-0 w-full h-full object-cover"
+        />
+        <div class="absolute inset-0 bg-pink-100/40"></div>
+        <div class="relative z-10">
+          <h2 class="font-script text-4xl md:text-6xl text-center mb-12 reveal">
+            Our Year Together
+          </h2>
+          <div class="map">
+            <!-- dotted road map (desktop only) -->
+            <svg
+              class="hidden md:block"
+              viewBox="0 0 1000 560"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M10 280 C110 190 200 360 250 270 S400 170 500 285 S650 390 750 280 S900 190 990 290"
+              />
+            </svg>
+            <span class="pin hidden md:block" style="left: 1%; top: 50%"
+              >♥</span
+            >
+            <span class="pin hidden md:block" style="left: 25%; top: 48%"
+              >♥</span
+            >
+            <span class="pin hidden md:block" style="left: 50%; top: 51%"
+              >♥</span
+            >
+            <span class="pin hidden md:block" style="left: 75%; top: 50%"
+              >♥</span
+            >
+            <span class="pin hidden md:block" style="left: 99%; top: 52%"
+              >♥</span
+            >
+            <div
+              class="relative grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-x-10 md:gap-y-14"
+            >
+              <figure class="polaroid" style="--r: -6deg">
+                <div class="polaroid-inner">
+                  <img src="images/polaroid-1.jpeg" alt="Memory 1" />
+                </div>
+              </figure>
+              <figure class="polaroid" style="--r: 3deg">
+                <div class="polaroid-inner">
+                  <img src="images/polaroid-2.jpeg" alt="Memory 2" />
+                </div>
+              </figure>
+              <figure class="polaroid" style="--r: -3deg">
+                <div class="polaroid-inner">
+                  <img src="images/polaroid-3.jpeg" alt="Memory 3" />
+                </div>
+              </figure>
+              <figure class="polaroid" style="--r: 5deg">
+                <div class="polaroid-inner">
+                  <img src="images/polaroid-4.jpeg" alt="Memory 4" />
+                </div>
+              </figure>
+              <figure class="polaroid" style="--r: 4deg">
+                <div class="polaroid-inner">
+                  <img src="images/polaroid-5.jpeg" alt="Memory 5" />
+                </div>
+              </figure>
+              <figure class="polaroid" style="--r: -5deg">
+                <div class="polaroid-inner">
+                  <img src="images/polaroid-6.jpeg" alt="Memory 6" />
+                </div>
+              </figure>
+              <figure class="polaroid" style="--r: 3deg">
+                <div class="polaroid-inner">
+                  <img src="images/polaroid-7.png" alt="Memory 7" />
+                </div>
+              </figure>
+              <figure class="polaroid" style="--r: -4deg">
+                <div class="polaroid-inner">
+                  <img src="images/polaroid-8.jpeg" alt="Memory 8" />
+                </div>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. MY FAVORITE PERSON (film strip with videos) -->
+      <section
+        class="bg-red-page relative min-h-screen flex flex-col items-center justify-center px-4 py-16 text-center"
+      >
+        <img
+          src="images/doodle-hearts.png"
+          alt=""
+          class="absolute left-6 top-10 w-20 md:w-28"
+        />
+        <img
+          src="images/doodle-mittens.png"
+          alt=""
+          class="absolute right-10 top-10 w-10 md:w-14"
+        />
+        <h3 class="font-serif tracking-widest text-lg md:text-2xl mb-4 reveal">
+          MY FAVORITE PERSON
+        </h3>
+        <div class="film reveal">
+          <video muted loop autoplay playsinline preload="auto">
+            <source src="images/video-1.mp4" type="video/mp4" />
+          </video>
+          <video muted loop autoplay playsinline preload="auto">
+            <source src="images/video-2.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <p class="font-serif tracking-widest text-lg md:text-2xl mt-4 reveal">
+          I LOVE YOU SO MUCH!
+        </p>
+        <img src="images/heart-swirl.png" alt="" class="w-32 mt-2" />
+        <button
+          id="openLetter"
+          class="absolute right-6 md:right-16 bottom-1/3 flex items-center gap-1 text-xs font-serif"
+        >
+          Click
+          <img
+            src="images/note-icon.png"
+            alt="Open letter"
+            class="w-8 md:w-10"
+          />
+        </button>
+      </section>
+
+      <!-- 6. LETTER -->
+      <section
+        id="letter"
+        class="bg-red-page min-h-screen flex items-center justify-center px-4 py-16"
+      >
+        <div class="max-w-5xl w-full grid md:grid-cols-2 gap-8 items-stretch">
+          <div class="paper left rotate-[-1.5deg] reveal">
+            <img src="images/letter.jpg" alt="" class="w-24 md:w-60 plaid" />
+            <img
+              src="images/message1.jpeg"
+              alt="Taped photo"
+              class="w-44 md:w-60 bg-white p-2 shadow-lg camera"
+            />
+            <img src="images/couple-doodle2.png" alt="" class="w-24 md:w-40" />
+          </div>
+          <div class="paper rotate-[1.5deg] reveal">
+            <p class="font-hand text-black text-base md:text-lg leading-8">
+              1 year 365 days 52 weeks 12 months That's how long I have loved
+              you for🥹✨️, and honestly, loving you has been the best decision I
+              have ever made in my life. Happy anniversary baby🥹✨️. I remember
+              the day you asked me out like it was just yesterday💜✨️. I
+              remember how I introduced you to my brother, and I was just
+              blushing like a chicken at the corner😂😂✨️. Ever since then day I
+              said yes, 3rd of December 2025, life has been so rosy and
+              amazing💜✨️. Dare I say this past year has been the best one I
+              have ever experienced 🥹✨️🎀. I love everything about you
+              baby✨️🎀, I love how you love me, I love how you care for me...
+              honestly, I love us🥹✨️. You came into my life at a time when I
+              didn't believe that there was anything genuine about love, at a
+              time when I was broken and really not interested in any
+              relations😂😂 and you completely changed my perspective of
+              things✨️🎀💗. Each time I think of you, each time I think of us,
+              I'm filled with smiles and joy... dyk how rare that is?? To think
+              of something so special and start to blush?😂😂✨️. I know a lot of
+              people say that we won't last, or that it's just a phase, but
+              that's honestly their business 😂✨️ cos we're going to be together
+              forever, till death do us part🥹💜✨️. There's a huge difference
+              between a boyfriend and a life partner, from the two, the latter
+              is more permanent, and you baby, are the both and even more✨️🎀💗.
+              To say that I can't imagine a future with anybody else will be an
+              understatement, because in you, I have not only found a lover but
+              someone I want to be with for the rest of my life🥹✨️🎀. Thank you
+              so much for how much you love me baby, thank you for always being
+              here for me, for condoning my attitude😂😂 and my Shakara, for
+              always being a reason for my smiles🥹💗✨️. I love you to the moon
+              and back darling, I really do💗✨️🎀. Happy anniversary my
+              potatooooo✨️🎀💗🥹
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. POLAROID CAMERAS ON PLAID -->
+      <section
+        class="bg-red-page min-h-screen flex items-center justify-center px-4 py-16"
+      >
+        <div class="collage reveal">
+          <img src="images/plaid.jpg" alt="" class="plaid" />
+          <div class="camera top">
+            <span class="lens"></span>
+            <div class="shots">
+              <img src="images/camera1.jpeg" alt="" /><img
+                src="images/camera2.jpeg"
+                alt=""
+              />
+            </div>
+          </div>
+          <div class="camera bottom">
+            <span class="lens"></span>
+            <div class="shots">
+              <img src="images/camera3.png" alt="" /><img
+                src="images/camera4.png"
+                alt=""
+              />
+            </div>
+          </div>
+          <img src="images/vinyl-heart.png" alt="" class="mini-vinyl" />
+        </div>
+      </section>
+
+      <!-- 8. SONG -->
+      <section
+        id="song-section"
+        class="bg-red-page relative min-h-screen flex flex-col items-center justify-center px-4 py-20 overflow-hidden"
+      >
+        <h2 class="font-script text-4xl md:text-6xl text-center mb-10 reveal">
+          This song reminds me of you
+        </h2>
+        <div class="turntable reveal">
+          <img
+            src="images/vinyl.png"
+            alt="Vinyl record"
+            class="vinyl w-60 md:w-[26rem]"
+          />
+          <button
+            id="songCard"
+            type="button"
+            class="song-card"
+            aria-label="Play or pause the song"
+          >
+            <img src="images/music-cover.jpeg" alt="Song cover" />
+            <!-- <span class="play" id="playIcon">▶</span> -->
+            <p class="font-serif text-xs font-bold mt-2">
+              Troye Sivan - Angel Baby
+            </p>
+          </button>
+        </div>
+        <img
+          src="images/vinyl-heart.png"
+          alt=""
+          class="absolute right-5 bottom-5 w-8 md:w-12"
+        />
+        <button
+          id="toFinal"
+          type="button"
+          class="mt-12 font-serif underline text-base"
+        >
+          Click here
+        </button>
+        <audio id="song" src="audio/song.mp3" loop preload="auto"></audio>
+      </section>
+
+      <!-- 9. CLOSING -->
+      <section
+        id="final"
+        class="relative min-h-screen flex items-center justify-center overflow-hidden"
+      >
+        <img
+          src="images/banner_4.png"
+          alt="Couple"
+          class="absolute inset-0 w-full h-full object-cover"
+        />
+        <div class="absolute inset-0 bg-black/25"></div>
+        <span
+          class="float-heart text-3xl"
+          style="left: 12%; bottom: 8%; animation-delay: 0s"
+          >♡</span
+        >
+        <span
+          class="float-heart text-xl"
+          style="left: 28%; bottom: 2%; animation-delay: 2.5s"
+          >♥</span
+        >
+        <span
+          class="float-heart text-2xl"
+          style="left: 50%; bottom: 5%; animation-delay: 5s"
+          >♡</span
+        >
+        <span
+          class="float-heart text-3xl"
+          style="left: 70%; bottom: 3%; animation-delay: 1.5s"
+          >♥</span
+        >
+        <span
+          class="float-heart text-xl"
+          style="left: 86%; bottom: 8%; animation-delay: 4s"
+          >♡</span
+        >
+        <div class="relative text-center reveal text-sky-200 leading-none glow">
+          <p class="font-brush text-6xl md:text-8xl">
+            <span class="text-6xl md:text-8xl"> ♡</span> Happy
+            <span class="text-6xl md:text-8xl"> ♡</span>
+          </p>
+          <p class="font-brush text-7xl md:text-[9rem]">1 Year Aniversary</p>
+          <p class="font-brush text-3xl md:text-5xl text-right pr-4 md:pr-10">
+            My Love!
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
