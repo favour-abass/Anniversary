@@ -60,6 +60,9 @@
       video {
         max-width: 100%;
       }
+      img {
+        image-orientation: from-image;
+      }
       .screen {
         min-height: 100vh;
         min-height: 100svh;
@@ -144,6 +147,57 @@
       }
       .glow {
         text-shadow: 0 0 14px rgba(120, 180, 255, 0.75);
+      }
+
+      /* banners: focal point + shorter on phones so faces aren't cropped */
+      .banner-img {
+        object-position: var(--pos, 50% 30%);
+      }
+      .banner-sec {
+        min-height: 85vh;
+        min-height: 85svh;
+      }
+      @media (min-width: 768px) {
+        .banner-sec {
+          min-height: 100vh;
+          min-height: 100svh;
+        }
+      }
+      .hero-text {
+        isolation: isolate;
+      }
+      .hero-text::before {
+        content: "";
+        position: absolute;
+        inset: -12% -6%;
+        z-index: -1;
+        background: radial-gradient(
+          closest-side,
+          rgba(255, 255, 255, 0.55),
+          rgba(255, 255, 255, 0)
+        );
+      }
+
+      /* letter frame with the couple photo layered on top */
+      .photo-stack {
+        position: relative;
+        width: min(80%, 16rem);
+      }
+      .stack-photo {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 62%;
+        aspect-ratio: 3/4;
+        object-fit: cover;
+        transform: translate(-50%, -50%) rotate(-2deg);
+        border: 5px solid #fff;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+      }
+      @media (min-width: 768px) {
+        .photo-stack {
+          width: 17rem;
+        }
       }
 
       /* message */
@@ -368,7 +422,7 @@
       }
       .camera .shots img {
         width: 100%;
-        aspect-ratio: 3/4;
+        aspect-ratio: 1/1;
         object-fit: cover;
         border: 0.25em solid #fff;
       }
@@ -384,7 +438,7 @@
       .mini-vinyl {
         position: absolute;
         right: 4%;
-        bottom: 6%;
+        bottom: 12%;
         width: 20%;
         animation: spin 6s linear infinite;
         z-index: 3;
@@ -500,52 +554,55 @@
     </button>
 
     <!-- 1. ENVELOPE INTRO -->
-    <section
-      id="intro"
-      class="fixed inset-0 z-50 flex items-center justify-center overflow-hidden"
-    >
+    <section id="intro" class="fixed inset-0 z-50 overflow-hidden">
       <img
         src="images/banner_1.jpeg"
         alt="Couple at the beach"
         fetchpriority="high"
-        class="absolute inset-0 w-full h-full object-cover"
+        class="banner-img absolute inset-0 w-full h-full object-cover"
+        style="--pos: 50% 30%"
       />
       <div class="absolute inset-0 bg-pink-700/40 mix-blend-multiply"></div>
-      <div class="relative flex flex-col items-center text-center px-4">
-        <h2 class="intro-text font-script text-5xl md:text-7xl mb-6">
+      <div
+        class="relative h-full flex flex-col items-center justify-between md:justify-center md:gap-8 text-center px-4 pt-[11svh] pb-[9svh] md:py-0"
+      >
+        <h2 class="intro-text font-script text-5xl md:text-7xl">
           You got a mail!
         </h2>
-        <div id="envelope" class="relative inline-block">
-          <button
-            id="seal"
-            type="button"
-            aria-label="Open your letter"
-            class="block bg-transparent border-0 p-0"
-          >
-            <img
-              src="images/red_envelope.png"
-              alt="Red envelope"
-              class="w-64 sm:w-72 md:w-[26rem]"
-            />
-          </button>
+        <div class="flex flex-col items-center">
+          <div id="envelope" class="relative inline-block">
+            <button
+              id="seal"
+              type="button"
+              aria-label="Open your letter"
+              class="block bg-transparent border-0 p-0"
+            >
+              <img
+                src="images/red_envelope.png"
+                alt="Red envelope"
+                class="w-56 sm:w-72 md:w-104"
+              />
+            </button>
+          </div>
+          <p class="intro-text font-serif text-base md:text-lg mt-5">
+            Click the wax to open ♥
+          </p>
         </div>
-        <p class="intro-text font-serif text-base md:text-lg mt-6">
-          Click the wax to open ♥
-        </p>
       </div>
     </section>
 
     <main>
       <!-- 2. HERO -->
       <section
-        class="relative screen flex items-center justify-center overflow-hidden"
+        class="relative banner-sec flex items-center justify-center overflow-hidden"
       >
         <img
           src="images/banner_2.jpeg"
           alt="Couple"
           loading="lazy"
           decoding="async"
-          class="absolute inset-0 w-full h-full object-cover"
+          class="banner-img absolute inset-0 w-full h-full object-cover"
+          style="--pos: 50% 22%"
         />
         <div class="hero-text relative reveal">
           <div class="flex items-start justify-center gap-1 md:gap-3">
@@ -582,10 +639,10 @@
           />
           <div class="frame reveal">
             <img src="images/heart-doodle.png" alt="" class="ornament" />
-            <h3 class="font-serif font-bold text-sm md:text-base">
+            <h3 class="font-serif font-bold text-base">
               Happy anniversary my sweet baby pookieeeee🥹🥹✨️✨️💗💗💗
             </h3>
-            <p class="font-serif font-bold text-xs md:text-sm">
+            <p class="font-serif font-bold text-sm">
               It's so wonderful how long time has passed😂. It feels like it was
               just yesterday we took that our funny 100l picture😂💜. I can't
               believe we've gotten this far baby🥹✨️, I'm really grateful to God
@@ -624,9 +681,9 @@
           alt=""
           loading="lazy"
           decoding="async"
-          class="absolute inset-0 w-full h-full object-cover"
+          class="banner-img absolute inset-0 w-full h-full object-cover"
         />
-        <div class="absolute inset-0 bg-pink-100/40"></div>
+        <div class="absolute inset-0 bg-[#8e2a5a]/55"></div>
         <div class="relative z-10">
           <h2
             class="font-script text-4xl md:text-6xl text-center mb-10 md:mb-12 reveal"
@@ -793,20 +850,22 @@
       >
         <div class="max-w-5xl w-full grid md:grid-cols-2 gap-8 items-stretch">
           <div class="paper left rotate-[-1.5deg] reveal">
-            <img
-              src="images/letter.jpg"
-              alt=""
-              loading="lazy"
-              decoding="async"
-              class="w-24 md:w-60"
-            />
-            <img
-              src="images/message1.jpeg"
-              alt="Taped photo"
-              loading="lazy"
-              decoding="async"
-              class="w-44 md:w-60 bg-white p-2 shadow-lg"
-            />
+            <div class="photo-stack">
+              <img
+                src="images/letter.png"
+                alt=""
+                loading="lazy"
+                decoding="async"
+                class="block w-full"
+              />
+              <img
+                src="images/message1.jpeg"
+                alt="Our photo"
+                loading="lazy"
+                decoding="async"
+                class="stack-photo"
+              />
+            </div>
             <img src="images/couple-doodle2.png" alt="" class="w-24 md:w-40" />
           </div>
           <div class="paper rotate-[1.5deg] reveal">
@@ -940,16 +999,17 @@
       <!-- 9. CLOSING -->
       <section
         id="final"
-        class="relative screen flex items-center justify-center overflow-hidden"
+        class="relative banner-sec flex items-center justify-center overflow-hidden"
       >
         <img
           src="images/banner_4.png"
           alt="Couple"
           loading="lazy"
           decoding="async"
-          class="absolute inset-0 w-full h-full object-cover"
+          class="banner-img absolute inset-0 w-full h-full object-cover w-"
+          style="--pos: 50% 25%"
         />
-        <div class="absolute inset-0 bg-black/25"></div>
+        <div class="absolute inset-0 bg-black/30"></div>
         <span
           class="float-heart text-3xl"
           style="left: 12%; bottom: 8%; animation-delay: 0s"
