@@ -7,6 +7,10 @@ const spinners = document.querySelectorAll(".vinyl, .mini-vinyl");
 let wantMusic = true; // false only if the visitor mutes it
 let started = false; // true once the song has actually played
 
+// Always start at the top (browsers restore the old scroll position on reload)
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+window.scrollTo({ top: 0, behavior: "instant" });
+
 // ---------- Music ----------
 const syncUI = () => {
   const on = !song.paused;
@@ -31,15 +35,12 @@ const toggleSong = () => {
     song.pause();
   }
 };
-
 song.addEventListener("play", syncUI);
 song.addEventListener("pause", syncUI);
 toggle.addEventListener("click", toggleSong);
 $("songCard").addEventListener("click", toggleSong);
 syncUI();
-startSong(); // works only if the browser allows autoplay; otherwise the first tap below starts it
-
-// Browsers block sound until a tap: start on the very first interaction
+startSong(); // only works if the browser allows it; otherwise the first tap below does it
 ["click", "touchend", "keydown"].forEach((ev) =>
   addEventListener(
     ev,
@@ -49,8 +50,6 @@ startSong(); // works only if the browser allows autoplay; otherwise the first t
     { once: true, passive: true },
   ),
 );
-
-// Pause when the tab is hidden / phone locked, resume when back
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) song.pause();
   else if (wantMusic && started) startSong();
@@ -63,14 +62,14 @@ $("seal").addEventListener("click", () => {
   wantMusic = true;
   startSong();
   setTimeout(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
     intro.classList.add("out");
     document.body.classList.remove("locked");
-    window.scrollTo(0, 0);
     setTimeout(() => (intro.style.display = "none"), 1000);
   }, 800);
 });
 
-// ---------- Videos: play only while visible (saves battery/data) ----------
+// ---------- Videos: play only while visible ----------
 const vio = new IntersectionObserver(
   (es) =>
     es.forEach((e) => {
@@ -87,6 +86,28 @@ document.querySelectorAll(".film video").forEach((v) => {
     console.error("Video failed (bad path or codec):", v.currentSrc),
   );
   vio.observe(v);
+});
+
+// ---------- Doodles: hide any whose file is missing (no broken-image icons) ----------
+document.querySelectorAll("img.doodle").forEach((img) => {
+  const hide = () => (img.style.display = "none");
+  img.addEventListener("error", hide);
+  if (img.complete && img.naturalWidth === 0) hide();
+});
+
+// ---------- Faint floating hearts behind the red sections ----------
+document.querySelectorAll("[data-hearts]").forEach((sec) => {
+  for (let i = 0; i < +sec.dataset.hearts; i++) {
+    const h = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    const size = 14 + Math.random() * 30;
+    h.setAttribute("class", "bg-heart");
+    h.setAttribute("viewBox", "0 0 24 24");
+    h.style.cssText =
+      `width:${size}px;height:${size}px;left:${Math.random() * 94}%;top:${Math.random() * 92}%;` +
+      `opacity:${0.07 + Math.random() * 0.13};transform:rotate(${Math.random() * 50 - 25}deg)`;
+    h.innerHTML = '<use href="#i-heart"/>';
+    sec.appendChild(h);
+  }
 });
 
 // ---------- Scroll reveal ----------

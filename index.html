@@ -178,28 +178,6 @@
         );
       }
 
-      /* letter frame with the couple photo layered on top */
-      .photo-stack {
-        position: relative;
-        width: min(80%, 16rem);
-      }
-      .stack-photo {
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        width: 62%;
-        aspect-ratio: 3/4;
-        object-fit: cover;
-        transform: translate(-50%, -50%) rotate(-2deg);
-        border: 5px solid #fff;
-        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
-      }
-      @media (min-width: 768px) {
-        .photo-stack {
-          width: 17rem;
-        }
-      }
-
       /* message */
       .photo-round {
         width: 100%;
@@ -360,23 +338,39 @@
 
       /* letter papers (equal size, same paper image) */
       .paper {
-        background: #fdfdfb url("images/paper.png") center/100% 100% no-repeat;
-        color: #000;
+        background: url("images/letter.jpg") center/100% 100% no-repeat;
+        color: #2b1a1a;
         min-height: 26rem;
-        padding: 2rem 1.4rem;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+        padding: 14% 10%;
+        filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.45));
         display: flex;
         flex-direction: column;
         justify-content: center;
       }
       .paper.left {
         align-items: center;
-        gap: 1.2rem;
+        gap: 1rem;
+        justify-content: space-evenly;
+      }
+      .letter-text {
+        background: rgba(255, 252, 246, 0.92);
+        border-radius: 0.5rem;
+        padding: 1rem 0.9rem;
+      }
+      .paper.right {
+        background-image: url("images/letter2.jpg");
+      }
+      .letter-photo {
+        width: 100%;
+        aspect-ratio: 3/4;
+        object-fit: cover;
+        transform: rotate(-2deg);
+        border: 5px solid #fff;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
       }
       @media (min-width: 768px) {
         .paper {
           min-height: 30rem;
-          padding: 2.5rem 2rem;
         }
         .paper.left {
           gap: 1.5rem;
@@ -386,9 +380,9 @@
       /* cameras + plaid collage */
       .collage {
         position: relative;
-        width: min(90vw, 30rem);
+        width: min(92vw, 38rem);
         aspect-ratio: 1/1.05;
-        font-size: min(3.2vw, 16px);
+        font-size: min(3.4vw, 19px);
       }
       .collage .plaid {
         position: absolute;
@@ -514,6 +508,24 @@
         }
       }
 
+      /* doodles + background hearts */
+      .doodle {
+        pointer-events: none;
+        user-select: none;
+      }
+      .to-white {
+        filter: brightness(0) invert(1);
+        opacity: 0.9;
+      }
+      [data-hearts] {
+        isolation: isolate;
+      }
+      .bg-heart {
+        position: absolute;
+        z-index: -1;
+        pointer-events: none;
+        color: #fff;
+      }
       .reveal {
         opacity: 0;
         transform: translateY(30px);
@@ -539,6 +551,15 @@
     </style>
   </head>
   <body class="locked bg-red-900 text-white">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-heart" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+        />
+      </symbol>
+    </svg>
+
     <!-- Background song (starts on the envelope tap; browsers block sound before a tap) -->
     <audio id="song" loop preload="auto" playsinline>
       <source src="images/song.mpeg" type="audio/mpeg" />
@@ -554,79 +575,132 @@
     </button>
 
     <!-- 1. ENVELOPE INTRO -->
-    <section id="intro" class="fixed inset-0 z-50 overflow-hidden">
+    <section id="intro" class="fixed inset-0 z-50 overflow-hidden bg-black">
       <img
         src="images/banner_1.jpeg"
         alt="Couple at the beach"
         fetchpriority="high"
-        class="banner-img absolute inset-0 w-full h-full object-cover"
-        style="--pos: 50% 30%"
+        class="banner-img absolute inset-0 w-full h-full object-cover object-center"
+        style="object-position: 50% 35%"
       />
-      <div class="absolute inset-0 bg-pink-700/40 mix-blend-multiply"></div>
-      <div
-        class="relative h-full flex flex-col items-center justify-between md:justify-center md:gap-8 text-center px-4 pt-[11svh] pb-[9svh] md:py-0"
+      <div class="absolute inset-0 bg-pink-700/35 mix-blend-multiply"></div>
+
+      <!-- Top Script Heading -->
+      <h2
+        class="intro-text font-script text-white text-5xl sm:text-6xl md:text-7xl lg:text-8xl absolute inset-x-0 top-[8svh] text-center px-4 drop-shadow-[0_4px_14px_rgba(0,0,0,0.45)] select-none"
       >
-        <h2 class="intro-text font-script text-5xl md:text-7xl">
-          You got a mail!
-        </h2>
-        <div class="flex flex-col items-center">
-          <div id="envelope" class="relative inline-block">
-            <button
-              id="seal"
-              type="button"
-              aria-label="Open your letter"
-              class="block bg-transparent border-0 p-0"
-            >
-              <img
-                src="images/red_envelope.png"
-                alt="Red envelope"
-                class="w-56 sm:w-72 md:w-104"
-              />
-            </button>
-          </div>
-          <p class="intro-text font-serif text-base md:text-lg mt-5">
-            Click the wax to open ♥
-          </p>
+        You got a mail!
+      </h2>
+
+      <!-- Dead-Center Envelope -->
+      <div
+        class="intro-envelope-wrap absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center px-4"
+      >
+        <div id="envelope" class="relative inline-block">
+          <button
+            id="seal"
+            type="button"
+            aria-label="Open your letter"
+            class="block bg-transparent border-0 p-0 cursor-pointer transition-transform duration-300 hover:scale-105 focus:outline-none"
+          >
+            <img
+              src="images/red_envelope.png"
+              alt="Red envelope"
+              class="w-80 md:w-96 h-auto drop-shadow-[0_18px_28px_rgba(0,0,0,0.45)]"
+            />
+          </button>
         </div>
       </div>
+
+      <!-- Bottom Prompt -->
+      <p
+        class="font-serif text-base sm:text-lg md:text-xl text-white absolute inset-x-0 bottom-[6svh] text-center px-4 drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)] tracking-wide"
+      >
+        Click the wax to open ♥
+      </p>
+
+      <!-- Mobile-only sizing & framing adjustment (Desktop stays 100% untouched) -->
+      <style>
+        @media (max-width: 767px) {
+          #intro .banner-img {
+            object-position: 50% 42% !important;
+          }
+          #intro .intro-envelope-wrap,
+          #intro #envelope,
+          #intro #seal {
+            width: 82vw !important;
+            max-width: 360px !important;
+          }
+          #intro #seal img {
+            width: 100% !important;
+            height: auto !important;
+          }
+        }
+      </style>
     </section>
 
     <main>
       <!-- 2. HERO -->
       <section
-        class="relative banner-sec flex items-center justify-center overflow-hidden"
+        class="relative w-full h-[58svh] sm:h-[70svh] md:h-screen flex items-end justify-center overflow-hidden pb-8 sm:pb-12 md:pb-[9vh] bg-black"
       >
         <img
           src="images/banner_2.jpeg"
           alt="Couple"
           loading="lazy"
           decoding="async"
-          class="banner-img absolute inset-0 w-full h-full object-cover"
-          style="--pos: 50% 22%"
+          class="banner-img absolute inset-0 w-full h-full object-cover object-center"
+          style="object-position: 50% 45%; --pos: 50% 45%"
         />
-        <div class="hero-text relative reveal">
-          <div class="flex items-start justify-center gap-1 md:gap-3">
-            <span class="font-brush hero-happy">Happy</span>
+        <!-- Bottom gradient so text stays easy to read -->
+        <div
+          class="absolute inset-0 bg-linear-to-t from-black/65 via-black/15 to-transparent"
+        ></div>
+
+        <div
+          class="hero-text relative z-10 reveal px-4 w-full max-w-4xl text-center"
+        >
+          <div class="flex items-center justify-center gap-1.5 md:gap-3">
+            <span class="font-brush hero-happy leading-none">Happy</span>
             <img
-              src="images/heart-doodle.png"
+              src="images/red_heart_doodle%202.png"
               alt=""
-              class="w-12 md:w-24 ml-1 md:ml-2 mt-1"
+              class="doodle w-12 sm:w-16 md:w-24 h-auto"
             />
           </div>
-          <p class="font-brush hero-big -mt-1 md:-mt-3">1 Year Anniversary</p>
+
+          <p class="font-brush hero-big leading-none -mt-1 md:-mt-3">
+            1 Year Anniversary
+          </p>
+
           <div
-            class="flex items-center justify-end gap-2 md:gap-4 pr-2 md:pr-10 -mt-1"
+            class="flex items-center justify-end gap-2 md:gap-4 pr-4 sm:pr-10 md:pr-14 -mt-1"
           >
-            <img src="images/heart-swirl.png" alt="" class="w-20 md:w-36" />
-            <span class="font-brush hero-sm">My Love!</span>
+            <img
+              src="images/red_heart_doodle.png"
+              alt=""
+              class="doodle w-14 sm:w-18 md:w-28 h-auto"
+            />
+            <span class="font-brush hero-sm leading-none">My Love!</span>
           </div>
         </div>
       </section>
 
       <!-- 3. MESSAGE -->
       <section
-        class="bg-red-page relative screen flex items-center pt-16 pb-28 md:py-20 px-4 overflow-hidden"
+        class="bg-red-page relative min-h-svh flex items-center pt-24 pb-44 md:py-28 px-4 overflow-hidden"
+        data-hearts="7"
       >
+        <img
+          src="images/corner-heart-doodle.png"
+          alt=""
+          class="doodle to-white absolute left-0 top-0 w-24 md:w-40"
+        />
+        <img
+          src="images/corner-heart-doodle.png"
+          alt=""
+          class="doodle to-white absolute right-0 top-0 w-24 md:w-40 scale-x-[-1]"
+        />
         <div
           class="max-w-6xl mx-auto grid md:grid-cols-3 gap-8 items-stretch w-full"
         >
@@ -662,12 +736,12 @@
         <img
           src="images/couple-doodle.png"
           alt=""
-          class="absolute left-4 bottom-4 w-16 md:w-28"
+          class="doodle to-white absolute left-3 bottom-3 w-32 md:w-48"
         />
         <img
           src="images/cat-couple.png"
           alt=""
-          class="absolute right-4 bottom-4 w-16 md:w-28"
+          class="doodle to-white absolute right-3 bottom-3 w-32 md:w-48"
         />
       </section>
 
@@ -806,19 +880,20 @@
 
       <!-- 5. MY FAVORITE PERSON (film strip with videos) -->
       <section
-        class="bg-red-page relative screen flex flex-col items-center justify-center px-4 py-16 text-center"
+        class="bg-red-page relative min-h-[85svh] flex flex-col items-center justify-center px-4 py-24 text-center overflow-hidden"
+        data-hearts="8"
       >
         <img
-          src="images/doodle-hearts.png"
+          src="images/corner-heart-doodle.png"
           alt=""
-          class="absolute left-4 top-6 md:left-6 md:top-10 w-16 md:w-28"
+          class="doodle to-white absolute left-0 top-0 w-24 md:w-40"
         />
         <img
-          src="images/doodle-mittens.png"
+          src="images/corner-heart-doodle.png"
           alt=""
-          class="absolute right-4 top-6 md:right-10 md:top-10 w-10 md:w-14"
+          class="doodle to-white absolute right-0 top-0 w-24 md:w-40 scale-x-[-1]"
         />
-        <h3 class="font-serif tracking-widest text-lg md:text-2xl mb-4 reveal">
+        <h3 class="font-serif tracking-widest text-lg md:text-2xl mb-5 reveal">
           MY FAVORITE PERSON
         </h3>
         <div class="film reveal">
@@ -829,17 +904,25 @@
             <source src="images/video-2.mp4" type="video/mp4" />
           </video>
         </div>
-        <p class="font-serif tracking-widest text-lg md:text-2xl mt-4 reveal">
+        <p class="font-serif tracking-widest text-lg md:text-2xl mt-6 reveal">
           I LOVE YOU SO MUCH!
         </p>
-        <img src="images/heart-swirl.png" alt="" class="w-32 mt-2" />
+        <img
+          src="images/heart-doodle.png"
+          alt=""
+          class="doodle w-40 md:w-56 mt-2"
+        />
         <button
           id="openLetter"
           type="button"
-          class="mt-6 p-2 md:mt-0 md:absolute md:right-16 md:bottom-1/3 flex items-center gap-1 text-xs font-serif"
+          class="mt-4 p-2 flex items-center gap-2 text-sm font-serif"
         >
           Click
-          <img src="images/note-icon.png" alt="Open letter" class="w-10" />
+          <img
+            src="images/note-icon.png"
+            alt="Open letter"
+            class="w-12 md:w-14"
+          />
         </button>
       </section>
 
@@ -847,30 +930,26 @@
       <section
         id="letter"
         class="bg-red-page screen flex items-center justify-center px-4 py-16 overflow-hidden"
+        data-hearts="6"
       >
         <div class="max-w-5xl w-full grid md:grid-cols-2 gap-8 items-stretch">
           <div class="paper left rotate-[-1.5deg] reveal">
-            <div class="photo-stack">
-              <img
-                src="images/letter.png"
-                alt=""
-                loading="lazy"
-                decoding="async"
-                class="block w-full"
-              />
-              <img
-                src="images/message1.jpeg"
-                alt="Our photo"
-                loading="lazy"
-                decoding="async"
-                class="stack-photo"
-              />
-            </div>
-            <img src="images/couple-doodle2.png" alt="" class="w-24 md:w-40" />
+            <img
+              src="images/message1.jpeg"
+              alt="Our photo"
+              loading="lazy"
+              decoding="async"
+              class="letter-photo"
+            />
+            <img
+              src="images/couple-doodle2.png"
+              alt=""
+              class="doodle w-24 md:w-32"
+            />
           </div>
-          <div class="paper rotate-[1.5deg] reveal">
+          <div class="paper right rotate-[1.5deg] reveal">
             <p
-              class="font-hand text-black text-base md:text-lg leading-7 md:leading-8"
+              class="letter-text font-hand text-[0.9rem] md:text-[1.02rem] leading-[1.7]"
             >
               1 year 365 days 52 weeks 12 months That's how long I have loved
               you for🥹✨️, and honestly, loving you has been the best decision I
@@ -909,8 +988,19 @@
 
       <!-- 7. POLAROID CAMERAS ON PLAID -->
       <section
-        class="bg-red-page screen flex items-center justify-center px-4 py-16 overflow-hidden"
+        class="bg-red-page relative min-h-[85svh] flex items-center justify-center px-4 py-20 overflow-hidden"
+        data-hearts="8"
       >
+        <img
+          src="images/heart-doodle.png"
+          alt=""
+          class="doodle absolute right-3 top-8 w-24 md:w-44"
+        />
+        <img
+          src="images/couple-doodle3.png"
+          alt=""
+          class="doodle absolute left-2 bottom-4 w-28 md:w-48"
+        />
         <div class="collage reveal">
           <img
             src="images/plaid.jpg"
@@ -958,8 +1048,19 @@
       <!-- 8. SONG -->
       <section
         id="song-section"
-        class="bg-red-page relative screen flex flex-col items-center justify-center px-4 py-16 overflow-hidden"
+        class="bg-red-page relative min-h-svh flex flex-col items-center justify-center px-4 py-20 overflow-hidden"
+        data-hearts="7"
       >
+        <img
+          src="images/corner-heart-doodle.png"
+          alt=""
+          class="doodle to-white absolute left-0 top-0 w-24 md:w-40"
+        />
+        <img
+          src="images/corner-heart-doodle.png"
+          alt=""
+          class="doodle to-white absolute right-0 top-0 w-24 md:w-40 scale-x-[-1]"
+        />
         <h2 class="font-script text-4xl md:text-6xl text-center mb-10 reveal">
           This song reminds me of you
         </h2>
@@ -983,9 +1084,9 @@
           </button>
         </div>
         <img
-          src="images/vinyl-heart.png"
+          src="images/music_notes.png"
           alt=""
-          class="absolute right-4 bottom-4 w-10 md:w-12"
+          class="doodle absolute right-3 bottom-3 w-24 md:w-40"
         />
         <button
           id="toFinal"
@@ -999,48 +1100,63 @@
       <!-- 9. CLOSING -->
       <section
         id="final"
-        class="relative banner-sec flex items-center justify-center overflow-hidden"
+        class="relative w-full h-[58svh] sm:h-[70svh] md:h-screen flex items-end justify-center overflow-hidden pb-8 sm:pb-12 md:pb-[9vh] bg-black"
       >
         <img
           src="images/banner_4.png"
           alt="Couple"
           loading="lazy"
           decoding="async"
-          class="banner-img absolute inset-0 w-full h-full object-cover w-"
-          style="--pos: 50% 25%"
+          class="banner-img absolute inset-0 w-full h-full object-cover object-center"
+          style="object-position: 50% 45%; --pos: 50% 45%"
         />
-        <div class="absolute inset-0 bg-black/30"></div>
+        <div
+          class="absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-transparent"
+        ></div>
+
+        <!-- Floating Hearts -->
         <span
-          class="float-heart text-3xl"
+          class="float-heart text-2xl md:text-3xl"
           style="left: 12%; bottom: 8%; animation-delay: 0s"
           >♡</span
         >
         <span
-          class="float-heart text-xl"
+          class="float-heart text-lg md:text-xl"
           style="left: 28%; bottom: 2%; animation-delay: 2.5s"
           >♥</span
         >
         <span
-          class="float-heart text-2xl"
+          class="float-heart text-xl md:text-2xl"
           style="left: 50%; bottom: 5%; animation-delay: 5s"
           >♡</span
         >
         <span
-          class="float-heart text-3xl"
+          class="float-heart text-2xl md:text-3xl"
           style="left: 70%; bottom: 3%; animation-delay: 1.5s"
           >♥</span
         >
         <span
-          class="float-heart text-xl"
+          class="float-heart text-lg md:text-xl"
           style="left: 86%; bottom: 8%; animation-delay: 4s"
           >♡</span
         >
+
+        <!-- Overlay Text -->
         <div
-          class="relative text-center reveal text-sky-200 leading-none glow px-4"
+          class="relative z-10 text-center reveal text-sky-200 leading-none glow px-4 w-full max-w-4xl"
         >
           <p class="font-brush hero-happy">♡ Happy ♡</p>
-          <p class="font-brush hero-big">1 Year Anniversary</p>
-          <p class="font-brush hero-sm text-right pr-2 md:pr-10">My Love!</p>
+          <p class="font-brush hero-big my-1">1 Year Anniversary</p>
+          <div
+            class="flex items-center justify-end gap-2 md:gap-4 pr-4 sm:pr-10 md:pr-14"
+          >
+            <img
+              src="images/heart-doodle.png"
+              alt=""
+              class="doodle w-12 sm:w-16 md:w-28 h-auto"
+            />
+            <span class="font-brush hero-sm">My Love!</span>
+          </div>
         </div>
       </section>
     </main>
